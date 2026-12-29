@@ -29,10 +29,13 @@ figcaption,.note{font-size:14px;color:var(--soft);line-height:1.45}figcaption{ma
 </style></head><body>
 
 <style>
-.hero{background:linear-gradient(90deg,#0e0f11e0,#0e0f11b0 45%,#0e0f1166),url(img/cfd-background.jpg) left top/cover #131416}@media(max-width:640px){.hero{background-position:0 0,100% 0}}
-html{scroll-padding-top:44px}body{padding-top:60px}#sentinel{scroll-margin-top:16px}
+.hero,nav::before{background:linear-gradient(90deg,#0e0f11e0,#0e0f11b0 45%,#0e0f1166),url(img/cfd-background.jpg) left top/cover #131416}@media(max-width:640px){.hero,nav::before{background-position:0 0,100% 0}}
+html{scroll-padding-top:44px}.hero{padding-top:60px}#sentinel{scroll-margin-top:16px}
 /* --k runs from 0 (front page, full size) to 1 (shrunk). The script at the end of the page sets it from the scroll position. */
-nav{--k:0;position:fixed;inset:0 0 auto;z-index:5;background:#131416;border-bottom:1px solid #4b5057}nav .in{display:flex;gap:clamp(20px,4vw,40px)}
+nav{--k:0;position:fixed;inset:0 0 auto;z-index:5;background:#131416;border-bottom:1px solid rgb(75 80 87/var(--k))}
+/* The front page image, lined up with the hero behind it. It fades out to the bar's black as --k grows. */
+nav::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:var(--hh,700px);clip-path:inset(0 0 calc(100% - 61px + 16px*var(--k)) 0);opacity:calc(1 - var(--k));pointer-events:none}
+nav .in{display:flex;gap:clamp(20px,4vw,40px)}
 nav .tab{display:inline-flex;align-items:center;gap:8px;height:calc(60px - 16px*var(--k));padding:0;border:0;background:none;font:600 calc(24px - 5px*var(--k))/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
 nav a:hover,nav .tab:hover,nav .tab[aria-expanded=true]{color:var(--gold)}nav :focus-visible{outline-offset:-3px}
 nav .tab svg{width:.5em;height:.5em;transition:transform .15s}nav .tab[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -200,10 +203,10 @@ const ro=new ResizeObserver(size);ro.observe(cv);size();
 if(!still){const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(tick)});io.observe(cv)}
 }
 {
-// Top bar: shrinks over the 400 px after the front page. Project menu: hover with a mouse, tap or Enter otherwise.
+// Top bar: shrinks and fades to black over the 400 px after the front page. Project menu: hover with a mouse, tap or Enter otherwise.
 const nav=document.querySelector('nav'),hero=document.querySelector('.hero');let q=0;
-const fit=()=>{q=0;nav.style.setProperty('--k',Math.min(1,Math.max(0,(scrollY-hero.offsetHeight)/400)).toFixed(3))};
-const ask=()=>{q=q||requestAnimationFrame(fit)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);fit();
+const fit=()=>{q=0;const h=hero.offsetHeight;nav.style.setProperty('--hh',h+'px');nav.style.setProperty('--k',Math.min(1,Math.max(0,(scrollY-h+60)/400)).toFixed(3))};
+const ask=()=>{q=q||requestAnimationFrame(fit)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);new ResizeObserver(ask).observe(hero);fit();
 const box=nav.querySelector('.drop'),b=box.querySelector('button'),ul=box.querySelector('ul');let mouse=false;
 const show=v=>{ul.hidden=!v;b.setAttribute('aria-expanded',v)};
 box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mouse=true;show(true)}});
