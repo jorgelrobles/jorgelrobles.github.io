@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jorge Robles</title>
+<meta property="og:title" content="Jorge Robles, aerospace and mechanical design engineer">
+<meta property="og:description" content="CubeSat power systems, wind tunnel testing, CFD, trajectory optimization and mechanical design.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131416'/%3E%3Cpath d='M20 6v14a5 5 0 0 1-10 0' fill='none' stroke='%23e3b341' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="description" content="Jorge Robles, mechanical design engineer and M.S. aerospace engineering student at San José State University.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#131416;--pan:#1d1f22;--ink:#f2efe7;--soft:#b5b2a9;--line:#3d4045;--gold:#e3b341;--link:#f0c860;--red:var(--gold)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0}h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif}h1,h2{font-weight:700;line-height:1;text-wrap:balance}h2{font-size:clamp(38px,5.2vw,60px);color:var(--gold)}h3{font-size:25px;line-height:1.15;font-weight:600}
+p{max-width:64ch}a{color:var(--link);text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{width:min(1200px,100% - max(10vw,32px));margin-inline:auto}section{padding-block:clamp(48px,7vw,96px)}
+figcaption,.note{font-size:14px;color:var(--soft);line-height:1.45}figcaption{margin-top:10px}
+.pic,.more svg,.more img,.side img{--r:radial-gradient(circle,#c3c8ce 0 1.5px,#5d636b 2px 4px,#0b0c0d 4.5px 5px,transparent 5.5px);padding:18px;border:1px solid #4b5057;background:var(--r) 3px 3px/12px 12px no-repeat,var(--r) calc(100% - 3px) 3px/12px 12px no-repeat,var(--r) 3px calc(100% - 3px)/12px 12px no-repeat,var(--r) calc(100% - 3px) calc(100% - 3px)/12px 12px no-repeat,linear-gradient(160deg,#3a3e44,#26292d 55%,#313439)}
+.seam{height:18px;background:radial-gradient(circle,#b9bec5 0 1.5px,#5d636b 2px 4px,#0b0c0d 4.5px 5px,transparent 5.5px) center/44px 18px repeat-x,linear-gradient(#3c4046,#24272b);border-block:1px solid #0a0b0c}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;padding:1px;background:#6d737b;color:#131416;max-width:640px;box-shadow:0 3px 0 #08090a}.spec div{padding:10px 14px;background:repeating-linear-gradient(90deg,#fff1 0 1px,#0000 1px 3px),linear-gradient(170deg,#ced2d7,#a7adb5)}.spec dt{font-size:14px;color:#2d3035}.spec dd{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:linear-gradient(90deg,#0e0f11e0,#0e0f11b0 45%,#0e0f1166),url(img/cfd-background.jpg) left top/cover #131416}@media(max-width:640px){.hero{background-position:0 0,100% 0}}.hero nav a{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:12px;font-size:16px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{padding-block:clamp(20px,3.5vw,48px) clamp(20px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px 56px;align-items:center}.top p{margin-top:22px}.dial{width:100%;max-width:600px;justify-self:center}.dial canvas{display:block;width:100%;aspect-ratio:1}.dial figcaption{text-align:center;color:var(--ink)}
+h1{font-size:clamp(60px,11vw,140px);line-height:.86;padding-bottom:.14em;background:linear-gradient(100deg,#b98622,#f7dd8b 48%,#c8942b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{max-width:46ch;font-size:clamp(17px,1.7vw,20px);line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--gold);background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}.acts a:first-child,.acts a:hover{background:var(--gold);color:#131416}
+
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+
+<nav class="in" aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="in top"><div><h1>Jorge Robles</h1>
+<p>Aerospace master’s student and mechanical design engineer. I led power and thermal design for a CubeSat constellation, led a wind tunnel build, and now design machinery at Heinzen Manufacturing.</p>
+<div class="acts"><a href="https://www.linkedin.com/in/jorgelrobles">LinkedIn</a><a href="#contact">Email</a></div></div>
+<figure class="dial"><canvas id="dial" role="img" aria-label="Animated diagram of a spacecraft leaving Earth, making one small course correction early and another just before arrival, and reaching Mars"></canvas><figcaption>Illustration of <a href="#mars">my Earth-to-Mars project</a>. The dashed line is the path with no correction, exaggerated.</figcaption></figure></div>
+</header><div class="seam" aria-hidden="true"></div>
+
+<main id="projects">
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(28px,5vw,72px);align-items:start}
+section{padding-block:clamp(40px,5vw,72px)}.role{color:var(--soft)}.head .role{margin-top:10px}
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(28px,4vw,56px);margin-top:24px;align-items:start}
+.txt>*+*{margin-top:18px}.txt>h3+*{margin-top:10px}.txt li{margin-top:8px}.txt li:first-child{margin-top:0}.txt ul{padding-left:20px;max-width:64ch}.txt .spec{max-width:none}
+.row{display:flex;gap:24px;margin-top:28px}.row>*{flex:var(--r) 1 38px}.pic{width:100%;object-fit:contain}.row .pic,.row article img{aspect-ratio:var(--r);object-fit:contain}
+.bars{display:grid;gap:12px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}.bars dd{font-size:26px;font-weight:750;line-height:1}.bars i{grid-column:1/-1;height:18px;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#131416 calc(10% - 2px) 10%),linear-gradient(#f0c860,#b98622) 0/var(--w) 100% no-repeat #34383d;border:1px solid #5d636b}
+.tun{background:repeating-linear-gradient(90deg,#ffffff05 0 1px,#0000 1px 4px),linear-gradient(#25282c,#191b1e)}
+@media(max-width:760px){.two,.brief{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.row{flex-direction:column}.row>*{flex:none}}
+</style>
+<section><div class="in head"><h2>Sentinel Bio+ CubeSat constellation</h2><p class="role">Power and thermal lead, SJSU senior capstone, September 2025 to May 2026</p></div>
+<div class="in brief"><div class="txt"><p>A design for six small satellites that would measure radiation and atmospheric drag in low Earth orbit. I led the power system and the thermal analysis.</p>
+
+
+<h3>What I did</h3><ul><li>Designed the power system around a 14.15 W solar array and a 50 Wh battery pack.</li><li>Built a prototype that supplies 3.3 V, 5 V and 12 V, and tested it under simulated spacecraft loads.</li><li>Logged live current and voltage on all three supplies with INA219 sensors.</li><li>Ran thermal analysis in MATLAB for sun angles from 0° to 90°, against a 0°C to 40°C battery limit.</li><li>Wrote power budgets, interface documents and verification plans for the preliminary and critical design reviews.</li></ul></div>
+<div class="txt"><dl class="spec"><div><dt>Constellation</dt><dd>Six 3U CubeSats</dd></div><div><dt>Orbit</dt><dd>Low Earth</dd></div><div><dt>Power rails</dt><dd>3.3 V, 5 V, 12 V</dd></div><div><dt>Battery limits</dt><dd>0°C to 40°C</dd></div></dl><h3>Calculated energy margin by orbit</h3>
+<dl class="bars"><div><dt>45° inclination</dt><dd>over 30%</dd><i style="--w:30%"></i></div><div><dt>60° inclination</dt><dd>over 49%</dd><i style="--w:49%"></i></div><div><dt>Terminator sun-synchronous</dt><dd>over 89%</dd><i style="--w:89%"></i></div></dl></div></div>
+<div class="in row"><figure style="--r:1.333"><img class="pic" src="img/avionics-bench.jpg" width="1140" height="855" alt="Electronics test bench with a Portenta computer board, wired breadboard, sensor boards and a power supply"><figcaption>Sentinel Bio+ electronics on the test bench, built around a Portenta X8 computer</figcaption></figure>
+<figure style="--r:0.683"><img class="pic" src="img/cubesat.jpg" width="578" height="846" alt="CAD model of a 3U CubeSat frame with its internal components in color"><figcaption>CAD model of one 3U Sentinel Bio+ satellite</figcaption></figure>
+<figure style="--r:0.885"><img class="pic" src="img/power-sensor.jpg" width="460" height="520" alt="Small current sensor board held in clips under a magnifying lamp"><figcaption>An INA219 current and voltage sensor on the bench during the prototype build</figcaption></figure></div>
+<div class="in row"><figure style="--r:1.796"><img class="pic" src="img/power-diagram.jpg" width="1020" height="568" alt="Block diagram from solar arrays and battery through the power system to 12, 5 and 3.3 volt rails and their loads"><figcaption>Power system block diagram, from solar arrays to each load. Select to enlarge.</figcaption></figure>
+<figure style="--r:2.328"><img class="pic" src="img/beta-angle.jpg" width="1192" height="512" alt="Line plot of beta angle over one year for seven orbital inclinations"><figcaption>Sun angle over a year for seven orbit inclinations at 400 km, used for thermal analysis. Select to enlarge.</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
+
+<section class="tun"><div class="in head"><h2>3D-printed wind tunnel</h2><p class="role">Project lead, April to May 2026</p></div>
+<div class="in brief"><div class="txt"><p>I led a project to build a tunnel, measure lift on a real airfoil, and see how closely a CFD simulation of the same setup matched.</p>
+<h3>What I did</h3><ul><li>Designed the tunnel in SolidWorks and 3D-printed it, with a honeycomb and contraction to steady the flow.</li><li>Measured lift at six angles, every 3° from 0° to 15°.</li><li>Modeled it in STAR-CCM+ with k-omega turbulence and refined boundary-layer and wake meshes.</li></ul></div>
+<div class="txt"><dl class="spec"><div><dt>Test section</dt><dd>100 × 100 mm</dd></div><div><dt>Airfoil</dt><dd>NACA 4412</dd></div><div><dt>Airspeed</dt><dd>5.8 to 6.0 m/s</dd></div><div><dt>Angle of attack</dt><dd>0° to 15°</dd></div></dl><h3>What I found</h3><p>CFD predicted 2.2 to 3.4 times the lift I measured. The closest match was at 6°, with 0.26 N predicted and 0.12 N measured. Above 6°, measured lift leveled off at 0.12 to 0.14 N while CFD climbed to 0.34 N at 12°. I identified five likely causes: wall effects, sensor placement, printed layer lines, the model mount and uneven flow.</p></div></div>
+<div class="in row"><figure style="--r:1.434"><img class="pic" src="img/wind-tunnel.jpg" width="1140" height="795" alt="White 3D-printed wind tunnel on a wooden desk with sensors, wiring and blue tape"><figcaption>The finished tunnel, set up for testing</figcaption></figure>
+<figure style="--r:2.088"><img class="pic" src="img/cfd-velocity.jpg" width="1136" height="544" alt="Color map of air speed around an airfoil from the simulation"><figcaption>Air speed around the airfoil in the STAR-CCM+ simulation</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
+
+<section id="bracket"><div class="in head"><h2>Formula SAE canard bracket</h2><p class="role">SJSU Formula SAE aerodynamics, fall 2023</p></div>
+<div class="in brief"><div class="txt"><p>I designed this bracket to mount a canard, a small wing that adds downforce at the front of the car. My main goal was to cut its weight.</p>
+
+<dl class="spec"><div><dt>Weight saved</dt><dd>34%</dd></div><div><dt>Final weight</dt><dd>0.067 lb (31 g)</dd></div><div><dt>Material</dt><dd>4130 steel</dd></div><div><dt>Lowest safety factor</dt><dd>1.35</dd></div></dl><ul><li>Started from a solid shape, then redesigned it as bent sheet metal with 10 openings.</li><li>Removed the top plate in the third version, which cut the weight from 0.102 lb to 0.067 lb.</li><li>Ran static stress studies on both sheet-metal versions in SolidWorks Simulation. </li><li>Under 10 lbf down and 5 lbf sideways, the final version’s peak stress was 342 MPa against a 460 MPa yield strength, a safety factor of 1.35.</li></ul></div>
+<div class="txt"><figure style="--r:1.333"><img class="pic" src="img/canard-assembly.jpg" width="1100" height="825" alt="CAD assembly of a small wing with the bracket attached at one end"><figcaption>The canard assembly, with the bracket at the back corner</figcaption></figure></div></div>
+<div class="in row"><figure style="--r:1.070"><img class="pic" src="img/bracket-1.jpg" width="920" height="860" alt="CAD model of a solid block-shaped bracket"><figcaption>First version: a solid shape to fix the size and mounting points</figcaption></figure>
+<figure style="--r:1.070"><img class="pic" src="img/bracket-2.jpg" width="920" height="860" alt="CAD model of a thin-walled bracket with triangular cutouts"><figcaption>Second version: 0.050 in sheet metal, 0.102 lb</figcaption></figure>
+<figure style="--r:1.070"><img class="pic" src="img/bracket-3.jpg" width="920" height="860" alt="CAD model of the bracket with a front, two sides and no top plate"><figcaption>Third version: no top plate, 0.067 lb</figcaption></figure></div>
+<div class="in row"><figure style="--r:1.922"><img class="pic" src="img/bracket-stress.jpg" width="1666" height="867" alt="SolidWorks stress plot of the bracket. Most of it is blue, with the highest stress at the corners of the cutouts."><figcaption>Stress in the final version under both loads. The peak, 342 MPa, is at the corner of a cutout. Bending is exaggerated 33 times.</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
+
+<section class="tun" id="nose-cone"><div class="in head"><h2>Supersonic nose cone optimization</h2><p class="role">Graduate CFD project, fall 2026</p></div>
+<div class="in brief"><div class="txt"><p>I searched for the nose shape with the least drag at Mach 3.12. I first checked my method against 29 published NACA pressure measurements. The RMS error was 7.2% of the measured range.</p><dl class="spec"><div><dt>Nose drag</dt><dd>34.9% lower</dd></div><div><dt>Total body drag</dt><dd>26.6% lower</dd></div><div><dt>Speed</dt><dd>Mach 3.12</dd></div><div><dt>Software</dt><dd>ANSYS Fluent</dd></div></dl><p class="note">Computed values. Nose drag coefficient fell from 0.0985 for my baseline shape to 0.0641. Base drag is not included.</p></div>
+<div class="txt"><ul><li>Varied nose length (3 to 5 diameters), tip radius (0.01 to 0.05 diameters) and curve shape in a four-run Taguchi study.</li><li>Length mattered most. Going from 3 to 5 diameters cut average nose drag by 32%.</li><li>Repeated the best design on three meshes, up to 197,753 cells. Nose drag changed by 0.15% and 0.16%, negligible against my 2% limit.</li><li>Compared two turbulence models. Spalart-Allmaras predicted 3.5% more nose drag than k-omega SST.</li><li>Tested a Von Kármán nose on one mesh. It cut nose drag another 5.1%, but the 0.23% drop in total drag was negligible, smaller than the 0.41% change between meshes.</li></ul></div></div>
+<div class="in row"><figure style="--r:2.711"><img class="pic" src="img/nose-mach.jpg" width="1776" height="655" alt="Mach number contour of flow over the optimized nose cone, with the shock wave labeled"><figcaption>Mach number around the optimized nose in ANSYS Fluent, showing the shock wave coming off the tip</figcaption></figure></div>
+<div class="in row"><figure style="--r:3.622"><img class="pic" src="img/nose-schlieren.jpg" width="1322" height="365" alt="Numerical schlieren image with a bright line marking the shock wave"><figcaption>Numerical schlieren image, which highlights the shock as sharp changes in density</figcaption></figure>
+<figure style="--r:2.970"><img class="pic" src="img/nose-profiles.jpg" width="1500" height="505" alt="Plot of the baseline and four tested nose shapes, with the optimum the most slender"><figcaption>The five nose shapes, with height exaggerated. The thick line, 5 diameters long, had the least drag. Select to enlarge.</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
+
+<section id="mars"><div class="in head"><h2>Earth-to-Mars course corrections</h2><p class="role">Graduate optimal control project, fall 2026</p></div>
+<div class="in brief"><div class="txt"><p>A launch error of 112 km and 11.6 m/s grows into a 140,705 km miss one day before Mars. I asked whether the cheapest course correction is good enough. In my simulation it wasn’t: the spacecraft hit the planet.</p><dl class="spec"><div><dt>Trip length</dt><dd>260 days</dd></div><div><dt>Propellant left</dt><dd>89.6 kg</dd></div><div><dt>Best two corrections</dt><dd>Days 5 and 255</dd></div><div><dt>Final orbit altitude</dt><dd>388 km</dd></div></dl><p class="note">Simulated results for one fixed launch error.</p></div>
+<div class="txt"><ul><li>One 8.96 m/s correction on day 89 fixed the position but left a 7.15 m/s velocity error. The spacecraft hit Mars 208 seconds before its planned closest approach.</li><li>Two corrections, 11.21 m/s on day 5 and 0.66 m/s on day 255, fixed both. A 318-second braking burn then put it in a circular orbit that varied by about 1 m in altitude.</li><li>The second plan used 0.92 kg more propellant, negligible next to the 507 kg needed for braking.</li><li>Wrote the simulation in Python, with gravity from the Sun and eight planetary systems and engine burns at 22 N and 5,000 N.</li></ul></div></div>
+<div class="in row"><figure style="--r:2.681"><img class="pic" src="img/mars-arrival.jpg" width="1700" height="634" alt="Plot of altitude near Mars. The single-correction path hits the surface and the two-correction path enters orbit."><figcaption>The last 20 minutes before Mars. With one correction (orange) the spacecraft hits the surface at the red X. With two, it brakes (green) into orbit (purple).</figcaption></figure></div>
+<div class="in row"><figure style="--r:2.000"><img class="pic" src="img/mars-error.jpg" width="1500" height="750" alt="Plot of position error over the mission for no correction, one correction and two corrections"><figcaption>Distance off course during the trip, on a log scale</figcaption></figure>
+<figure style="--r:0.995"><img class="pic" src="img/mars-orbit.jpg" width="1094" height="1100" alt="Three-dimensional plot of the final orbit around Mars"><figcaption>The braking burn and final orbit around Mars. Select to enlarge.</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
+
+<style>.more article{display:flex;flex-direction:column}.more p{margin-top:4px}.more article img{margin-top:auto;width:100%}.more article p:last-of-type{margin:8px 0 18px}.more .role{font-size:15px}</style>
+<section class="tun"><div class="in head"><h2>More projects</h2></div><div class="in row more">
+<article style="--r:1.105"><h3>Rocket and trajectory simulation</h3><p class="role">Orbital mechanics, October 2024 to May 2025</p><p>MATLAB models comparing point-mass and six-degree-of-freedom rocket flight, with gravity from the Sun, Earth, Moon, Venus and Jupiter.</p><img src="img/rocket-trajectories.jpg" width="902" height="816" alt="Plot comparing rigid-body and point-mass rocket trajectories around the Sun"></article>
+<article style="--r:1.316"><h3>Formula SAE aerodynamics</h3><p class="role">Manufacturing team, January 2023 to May 2024</p><p>Made vacuum-bagged carbon-fiber panels for the front wing, rear wing and side pods, and designed 3D-printed jigs and fixtures.</p><img src="img/fixture.jpg" width="500" height="380" alt="CAD model of a rectangular fixture with curved supports"></article>
+</div><div class="in"><p class="note" style="margin-top:24px">The front page animation is an illustration, not a simulation result.</p></div></section>
+</main>
+
+<style>
+.exp{background:var(--bg)}.exp .two{margin-top:36px}.jobs>*+*{margin-top:30px}.jobs p{margin-top:8px}
+.side img{width:min(100%,300px)}.side h3{margin:26px 0 6px}
+</style>
+<div class="seam" aria-hidden="true"></div><section class="exp" id="experience"><div class="in"><h2>Experience</h2><div class="two">
+<div class="jobs">
+<div><h3>Mechanical design engineer, Heinzen Manufacturing</h3><p class="role">Gilroy, California. September 2026 to present</p><p>I design and modify food-processing machinery, conveyors and structural assemblies in SolidWorks and AutoCAD. I produce weldment, sheet-metal and assembly drawings, and work with the fabrication team to solve problems on the floor.</p></div>
+<div><h3>Teaching associate, SJSU Aerospace Engineering</h3><p class="role">August 2026 to present</p><p>Fall 2026: six lab sections with 293 students, four in Aerodynamics I and two in Aerospace Vehicle Dynamics and Controls, from wind tunnel experiments to PID control in MATLAB and Simulink.</p><p>Spring 2027: two lab sections of Aerospace Automatic Control Systems Design and one of Aerodynamics II.</p></div>
+<div><h3>Vice president of finance, Delta Upsilon</h3><p class="role">November 2024 to November 2025</p><p>I managed a chapter budget of more than $34,000.</p></div>
+<div><h3>Tools</h3><p>SolidWorks, SolidWorks Simulation, AutoCAD, Inventor, STAR-CCM+, ANSYS, STK, MATLAB, Simulink, C/C++, Python</p><p>3D printing, machining, carbon-fiber layup, sheet metal and weldment design</p></div>
+</div>
+<div class="side"><img src="img/jorge.jpg" width="420" height="495" alt="Jorge Robles in graduation cap and gown">
+<h3>M.S. Aerospace Engineering</h3><p>San José State University<br>Expected December 2027</p><h3>B.S. Aerospace Engineering</h3><p>San José State University<br>May 2026</p><h3>Awards</h3><p>California Space Grant, for Sentinel Bio+<br>SJSU Research Foundation stipend<br>Dean’s Scholar, three semesters</p></div>
+</div></div></section>
+
+<style>.end{background:repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 4px),linear-gradient(165deg,#efc761,#c8942b);color:#131416}.end h2,.end a{color:#131416}.end :focus-visible{outline-color:#131416}.end p{margin-top:16px}.big{font-size:clamp(20px,3.6vw,36px);font-weight:700;overflow-wrap:anywhere}</style>
+<div class="seam" aria-hidden="true"></div><footer class="end" id="contact"><div class="in" style="padding-block:clamp(48px,7vw,88px)"><h2>Get in touch</h2><p>I’m looking for roles in spacecraft systems, propulsion and mechanical design.</p>
+<p class="big"><a href="mailto:roblesjorge391@gmail.com">roblesjorge391@gmail.com</a></p><p><a href="https://www.linkedin.com/in/jorgelrobles">linkedin.com/in/jorgelrobles</a></p></div></footer>
+<style>#big{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}#big::backdrop{background:#000d}#big img{max-width:96vw;max-height:calc(96vh - 56px);min-width:min(900px,96vw);object-fit:contain}#big button{display:block;margin:0 0 8px auto;min-height:44px;padding:0 20px;font:600 16px Barlow,Arial,sans-serif;background:var(--gold);color:#131416;border:0;cursor:pointer}.pic,.more img{cursor:zoom-in}</style>
+<dialog id="big" aria-label="Enlarged image"><button id="shut">Close</button><img alt=""></dialog>
+<script>
+{
+const big=document.getElementById('big'),im=big.querySelector('img');
+const open=e=>{im.src=e.currentTarget.src;im.alt=e.currentTarget.alt;big.showModal()};
+for(const p of document.querySelectorAll('.pic,.more img')){p.tabIndex=0;p.setAttribute('role','button');p.addEventListener('click',open);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}})}
+big.addEventListener('click',()=>big.close());
+}
+{
+// Front page dial: corrections on days 5 and 255 of a 260-day trip keep the spacecraft on course.
+const cv=document.getElementById('dial'),g=cv.getContext('2d'),T=Math.PI*2,D=Math.PI/180;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,FLY=11,HOLD=3.5,DAYS=260,FIXES=[5,255];
+let S=0,seen=true,raf=0,t0=0;
+const RE=.215,RM=.3277,E=(RM-RE)/(RM+RE),P=RE*(1+E);
+const plan=u=>P/(1+E*Math.cos(u*Math.PI));
+const off=u=>1+.2*Math.pow(Math.max(0,u-.02),1.7);
+const at=(r,a)=>[S/2+r*S*Math.cos(a),S/2-r*S*Math.sin(a)];
+const ang=u=>-20*D+u*Math.PI;
+const mean=t=>{let M=t*Math.PI,x=M;for(let i=0;i<6;i++)x-=(x-E*Math.sin(x)-M)/(1-E*Math.cos(x));return 2*Math.atan2(Math.sqrt(1+E)*Math.sin(x/2),Math.sqrt(1-E)*Math.cos(x/2))/Math.PI};
+const ring=(r,c,w,d=[])=>{g.beginPath();g.setLineDash(d);g.arc(S/2,S/2,r*S,0,T);g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])};
+const path=(f,a,b,c,w,d=[])=>{g.beginPath();g.setLineDash(d);for(let i=0;i<=90;i++){const u=a+(b-a)*i/90;g.lineTo(...at(f(u),ang(u)))}g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])};
+const dot=(p,r,c)=>{g.beginPath();g.arc(p[0],p[1],r,0,T);g.fillStyle=c;g.fill()};
+const label=(s,p,dx,dy,c='#f2efe7')=>{g.font='600 '+Math.max(13,S*.027)+'px Barlow,Arial,sans-serif';g.fillStyle=c;g.textAlign=dx<0?'right':dx?'left':'center';g.textBaseline='middle';g.strokeStyle='#08090b';g.lineWidth=5;g.lineJoin='round';g.strokeText(s,p[0]+dx,p[1]+dy);g.fillStyle=c;g.fillText(s,p[0]+dx,p[1]+dy)};
+const draw=sec=>{
+  g.clearRect(0,0,S,S);
+  let m=g.createLinearGradient(0,0,S,S);m.addColorStop(0,'#5b6169');m.addColorStop(.45,'#26292d');m.addColorStop(1,'#474c53');
+  dot([S/2,S/2],S*.495,m);dot([S/2,S/2],S*.436,'#08090b');ring(.436,'#e3b341',2);ring(.494,'#0a0b0c',2);
+  for(let i=0;i<8;i++){const p=at(.466,(i*45+22.5)*D);dot(p,S*.011,'#0b0c0d');dot(p,S*.0085,'#9aa1aa');dot([p[0]-S*.002,p[1]-S*.002],S*.004,'#d9dde2')}
+  for(let i=0;i<72;i++){const a=i*5*D,L=i%6?i%2?.012:.02:.032,[x,y]=at(.43,a),[X,Y]=at(.43-L,a);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=i%6?'#6d737b':'#e3b341';g.lineWidth=i%6?1:2;g.stroke()}
+  g.strokeStyle='#1d2024';g.lineWidth=1;for(let i=0;i<6;i++){const p=at(.39,i*30*D),q=at(.39,i*30*D+Math.PI);g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke()}
+  ring(.12,'#1d2024',1);ring(RE,'#5f7f99',1.5);ring(RM,'#a05a35',1.5);
+  let s=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S*.1);s.addColorStop(0,'#f7dd8baa');s.addColorStop(1,'#f7dd8b00');dot([S/2,S/2],S*.1,s);dot([S/2,S/2],S*.03,'#f7dd8b');
+  const k=Math.min(1,sec/FLY),u=mean(k),days=k*DAYS;
+  const earth=at(RE,ang(0)+days*.9856*D),mars=at(RM,ang(1)-(DAYS-days)*.524*D),ship=at(plan(u),ang(u));
+  path(x=>plan(x)*off(x),0,Math.min(.97,u),'#8b9199',1.5,[4,6]);
+  path(plan,0,u,'#e3b341',3);
+  dot(earth,S*.017,'#8fb3cf');dot(mars,S*.014,'#d0713d');
+  {const a=ang(0)+days*.9856*D,p=at(RE-.052,a);label('Earth',p,0,0)}label('Mars',mars,mars[0]<S/2?-S*.024:S*.024,mars[1]<S/2?-S*.024:S*.024);
+  FIXES.forEach((d,i)=>{
+    if(days<d)return;
+    const v=mean(d/DAYS),p=at(plan(v),ang(v)),b=(sec-d/DAYS*FLY)/1.1;
+    if(b<1){g.beginPath();g.arc(p[0],p[1],S*(.012+.05*b),0,T);g.strokeStyle='rgba(247,221,139,'+(1-b)+')';g.lineWidth=3;g.stroke()}
+    dot(p,S*.009,'#fff');
+    if(i)label('Correction 2',at(plan(v)-.045,ang(v)),S*.001,S*.03);else label('Correction 1',p,S*.026,S*.012);
+  });
+  if(k<1){const n=at(plan(u+.01),ang(u+.01)),a=Math.atan2(n[1]-ship[1],n[0]-ship[0]);g.save();g.translate(...ship);g.rotate(a);g.beginPath();g.moveTo(S*.02,0);g.lineTo(-S*.012,S*.011);g.lineTo(-S*.006,0);g.lineTo(-S*.012,-S*.011);g.closePath();g.fillStyle='#fff';g.fill();g.restore()}
+  else ring2(mars,Math.min(1,(sec-FLY)/1.2));
+};
+const ring2=(p,q)=>{g.beginPath();g.arc(p[0],p[1],S*(.02+.02*q),0,T);g.strokeStyle='#e3b341';g.lineWidth=2.5;g.stroke()};
+const tick=n=>{raf=0;if(!t0)t0=n-3000;draw(((n-t0)/1000)%(FLY+HOLD));if(seen)raf=requestAnimationFrame(tick)};
+const size=()=>{const w=cv.clientWidth,d=Math.min(2,devicePixelRatio||1);S=w;cv.width=cv.height=w*d;g.setTransform(d,0,0,d,0,0);draw(still?FLY*.8:t0?((performance.now()-t0)/1000)%(FLY+HOLD):3)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+if(!still){const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(tick)});io.observe(cv)}
+}
+</script>
+</body></html>
