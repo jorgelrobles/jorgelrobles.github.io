@@ -30,7 +30,15 @@ figcaption,.note{font-size:14px;color:var(--soft);line-height:1.45}figcaption{ma
 
 <style>
 .hero{background:linear-gradient(90deg,#0e0f11e0,#0e0f11b0 45%,#0e0f1166),url(img/cfd-background.jpg) left top/cover #131416}@media(max-width:640px){.hero{background-position:0 0,100% 0}}
-html{scroll-padding-top:60px}nav{position:sticky;top:0;z-index:5;background:#131416;border-bottom:1px solid #4b5057}nav .in{display:flex;gap:clamp(20px,4vw,40px)}nav a{display:inline-flex;align-items:center;min-height:60px;font:600 24px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ink);text-decoration:none}nav a:hover{color:var(--gold)}nav a:focus-visible{outline-offset:-3px}
+html{scroll-padding-top:44px}body{padding-top:60px}#sentinel{scroll-margin-top:16px}
+/* --k runs from 0 (front page, full size) to 1 (shrunk). The script at the end of the page sets it from the scroll position. */
+nav{--k:0;position:fixed;inset:0 0 auto;z-index:5;background:#131416;border-bottom:1px solid #4b5057}nav .in{display:flex;gap:clamp(20px,4vw,40px)}
+nav .tab{display:inline-flex;align-items:center;gap:8px;height:calc(60px - 16px*var(--k));padding:0;border:0;background:none;font:600 calc(24px - 5px*var(--k))/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+nav a:hover,nav .tab:hover,nav .tab[aria-expanded=true]{color:var(--gold)}nav :focus-visible{outline-offset:-3px}
+nav .tab svg{width:.5em;height:.5em;transition:transform .15s}nav .tab[aria-expanded=true] svg{transform:rotate(180deg)}
+.drop{position:relative}.drop ul{position:absolute;top:100%;left:-16px;width:max-content;max-width:calc(100vw - 32px);max-height:calc(100vh - 80px);overflow:auto;margin:0;padding:6px 0;list-style:none;background:#1d1f22;border:1px solid #4b5057;border-top:2px solid var(--gold);box-shadow:0 10px 24px #000a}.drop ul[hidden]{display:none}
+.drop li a{display:flex;align-items:center;min-height:44px;padding:0 24px 0 16px;color:var(--ink);font-size:17px;text-decoration:none}.drop li a:hover{background:#2b2e33}
+@media(max-width:480px){nav .in{gap:0;justify-content:space-between}nav .tab{font-size:calc(22px - 3px*var(--k))}}
 .top{padding-block:clamp(20px,3.5vw,48px) clamp(20px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px 56px;align-items:center}.top p{margin-top:22px}.dial{width:100%;max-width:600px;justify-self:center}.dial canvas{display:block;width:100%;aspect-ratio:1}.dial figcaption{text-align:center;color:var(--ink)}
 h1{font-size:clamp(60px,11vw,140px);line-height:.86;padding-bottom:.14em;background:linear-gradient(100deg,#b98622,#f7dd8b 48%,#c8942b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top p{max-width:46ch;font-size:clamp(17px,1.7vw,20px);line-height:1.45}
@@ -38,7 +46,16 @@ h1{font-size:clamp(60px,11vw,140px);line-height:.86;padding-bottom:.14em;backgro
 
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="Main"><div class="in"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main"><div class="in"><div class="drop"><button class="tab" aria-expanded="false" aria-controls="plist">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<!-- Project menu: when a project section is added below, give the section an id and add a line here in the same order. -->
+<ul id="plist" hidden>
+<li><a href="#sentinel">Sentinel Bio+ CubeSats</a></li>
+<li><a href="#wind-tunnel">3D-printed wind tunnel</a></li>
+<li><a href="#bracket">Formula SAE canard bracket</a></li>
+<li><a href="#nose-cone">Supersonic nose cone</a></li>
+<li><a href="#mars">Earth-to-Mars corrections</a></li>
+<li><a href="#more-projects">More projects</a></li>
+</ul></div><a class="tab" href="#experience">Experience</a><a class="tab" href="#contact">Contact</a></div></nav>
 <header class="hero">
 
 <div class="in top"><div><h1>Jorge Robles</h1>
@@ -58,7 +75,7 @@ section{padding-block:clamp(40px,5vw,72px)}.role{color:var(--soft)}.head .role{m
 .tun{background:repeating-linear-gradient(90deg,#ffffff05 0 1px,#0000 1px 4px),linear-gradient(#25282c,#191b1e)}
 @media(max-width:760px){.two,.brief{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.row{flex-direction:column}.row>*{flex:none}}
 </style>
-<section><div class="in head"><h2>Sentinel Bio+ CubeSat constellation</h2><p class="role">Power and thermal lead, SJSU senior capstone, September 2025 to May 2026</p></div>
+<section id="sentinel"><div class="in head"><h2>Sentinel Bio+ CubeSat constellation</h2><p class="role">Power and thermal lead, SJSU senior capstone, September 2025 to May 2026</p></div>
 <div class="in brief"><div class="txt"><p>A design for six small satellites that would measure radiation and atmospheric drag in low Earth orbit. I led the power system and the thermal analysis.</p>
 
 
@@ -71,7 +88,7 @@ section{padding-block:clamp(40px,5vw,72px)}.role{color:var(--soft)}.head .role{m
 <div class="in row"><figure style="--r:1.796"><img class="pic" src="img/power-diagram.jpg" width="1020" height="568" alt="Block diagram from solar arrays and battery through the power system to 12, 5 and 3.3 volt rails and their loads"><figcaption>Power system block diagram, from solar arrays to each load. Select to enlarge.</figcaption></figure>
 <figure style="--r:2.328"><img class="pic" src="img/beta-angle.jpg" width="1192" height="512" alt="Line plot of beta angle over one year for seven orbital inclinations"><figcaption>Sun angle over a year for seven orbit inclinations at 400 km, used for thermal analysis. Select to enlarge.</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
 
-<section class="tun"><div class="in head"><h2>3D-printed wind tunnel</h2><p class="role">Project lead, April to May 2026</p></div>
+<section class="tun" id="wind-tunnel"><div class="in head"><h2>3D-printed wind tunnel</h2><p class="role">Project lead, April to May 2026</p></div>
 <div class="in brief"><div class="txt"><p>I led a project to build a tunnel, measure lift on a real airfoil, and see how closely a CFD simulation of the same setup matched.</p>
 <h3>What I did</h3><ul><li>Designed the tunnel in SolidWorks and 3D-printed it, with a honeycomb and contraction to steady the flow.</li><li>Measured lift at six angles, every 3° from 0° to 15°.</li><li>Modeled it in STAR-CCM+ with k-omega turbulence and refined boundary-layer and wake meshes.</li></ul></div>
 <div class="txt"><dl class="spec"><div><dt>Test section</dt><dd>100 × 100 mm</dd></div><div><dt>Airfoil</dt><dd>NACA 4412</dd></div><div><dt>Airspeed</dt><dd>5.8 to 6.0 m/s</dd></div><div><dt>Angle of attack</dt><dd>0° to 15°</dd></div></dl><h3>What I found</h3><p>CFD predicted 2.2 to 3.4 times the lift I measured. The closest match was at 6°, with 0.26 N predicted and 0.12 N measured. Above 6°, measured lift leveled off at 0.12 to 0.14 N while CFD climbed to 0.34 N at 12°. I identified five likely causes: wall effects, sensor placement, printed layer lines, the model mount and uneven flow.</p></div></div>
@@ -103,7 +120,7 @@ section{padding-block:clamp(40px,5vw,72px)}.role{color:var(--soft)}.head .role{m
 <figure style="--r:0.995"><img class="pic" src="img/mars-orbit.jpg" width="1094" height="1100" alt="Three-dimensional plot of the final orbit around Mars"><figcaption>The braking burn and final orbit around Mars. Select to enlarge.</figcaption></figure></div></section><div class="seam" aria-hidden="true"></div>
 
 <style>.more article{display:flex;flex-direction:column}.more p{margin-top:4px}.more article img{margin-top:auto;width:100%}.more article p:last-of-type{margin:8px 0 18px}.more .role{font-size:15px}</style>
-<section class="tun"><div class="in head"><h2>More projects</h2></div><div class="in row more">
+<section class="tun" id="more-projects"><div class="in head"><h2>More projects</h2></div><div class="in row more">
 <article style="--r:1.105"><h3>Rocket and trajectory simulation</h3><p class="role">Orbital mechanics, October 2024 to May 2025</p><p>MATLAB models comparing point-mass and six-degree-of-freedom rocket flight, with gravity from the Sun, Earth, Moon, Venus and Jupiter.</p><img src="img/rocket-trajectories.jpg" width="902" height="816" alt="Plot comparing rigid-body and point-mass rocket trajectories around the Sun"></article>
 <article style="--r:1.316"><h3>Formula SAE aerodynamics</h3><p class="role">Manufacturing team, January 2023 to May 2024</p><p>Made vacuum-bagged carbon-fiber panels for the front wing, rear wing and side pods, and designed 3D-printed jigs and fixtures.</p><img src="img/fixture.jpg" width="500" height="380" alt="CAD model of a rectangular fixture with curved supports"></article>
 </div><div class="in"><p class="note" style="margin-top:24px">The front page animation is an illustration, not a simulation result.</p></div></section>
@@ -181,6 +198,21 @@ const tick=n=>{raf=0;if(!t0)t0=n-3000;draw(((n-t0)/1000)%(FLY+HOLD));if(seen)raf
 const size=()=>{const w=cv.clientWidth,d=Math.min(2,devicePixelRatio||1);S=w;cv.width=cv.height=w*d;g.setTransform(d,0,0,d,0,0);draw(still?FLY*.8:t0?((performance.now()-t0)/1000)%(FLY+HOLD):3)};
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 if(!still){const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(tick)});io.observe(cv)}
+}
+{
+// Top bar: shrinks over the 400 px after the front page. Project menu: hover with a mouse, tap or Enter otherwise.
+const nav=document.querySelector('nav'),hero=document.querySelector('.hero');let q=0;
+const fit=()=>{q=0;nav.style.setProperty('--k',Math.min(1,Math.max(0,(scrollY-hero.offsetHeight)/400)).toFixed(3))};
+const ask=()=>{q=q||requestAnimationFrame(fit)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);fit();
+const box=nav.querySelector('.drop'),b=box.querySelector('button'),ul=box.querySelector('ul');let mouse=false;
+const show=v=>{ul.hidden=!v;b.setAttribute('aria-expanded',v)};
+box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mouse=true;show(true)}});
+box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mouse=false;show(false)}});
+b.addEventListener('click',e=>show(mouse&&e.detail?true:ul.hidden));
+ul.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
+box.addEventListener('focusout',e=>{if(!mouse&&!box.contains(e.relatedTarget))show(false)});
+document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))show(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ul.hidden){show(false);b.focus()}});
 }
 </script>
 </body></html>
