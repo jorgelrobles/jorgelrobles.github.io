@@ -201,10 +201,12 @@ const ro=new ResizeObserver(size);ro.observe(cv);size();
 if(!still){const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(tick)});io.observe(cv)}
 }
 {
-// Top bar: see-through on the front page, then black. Shrinks over 400 px of scrolling down, grows back over 200 px of scrolling up, anywhere on the page. Project menu: hover with a mouse, tap or Enter otherwise.
-const nav=document.querySelector('nav'),hero=document.querySelector('.hero');let q=0;
+// Top bar: see-through at the very top, then black. Shrinks over 400 px of scrolling down, grows back over 200 px of scrolling up, anywhere on the page. Project menu: hover with a mouse, tap or Enter otherwise.
+const nav=document.querySelector('nav'),hero=document.querySelector('.hero'),name=hero.querySelector('h1');let q=0;
 let k=0,last=0;const lim=(v,m)=>Math.min(m,Math.max(0,v));
-const fit=()=>{q=0;const y=Math.max(0,scrollY),past=y-hero.offsetHeight+60;k=lim(k+(y-last)/(y<last?200:400),lim(past/400,1));last=y;nav.style.setProperty('--k',k.toFixed(3));nav.style.setProperty('--b',lim(past/200,1).toFixed(3))};
+const fit=()=>{q=0;const y=Math.max(0,scrollY),past=y-hero.offsetHeight+60;k=lim(k+(y-last)/(y<last?200:400),lim(past/400,1));last=y;nav.style.setProperty('--k',k.toFixed(3));
+// Black is solid by the time the name reaches the bar.
+const gap=name.getBoundingClientRect().top+scrollY-61;nav.style.setProperty('--b',lim(y/Math.max(16,gap),1).toFixed(3))};
 const ask=()=>{q=q||requestAnimationFrame(fit)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);new ResizeObserver(ask).observe(hero);fit();
 const box=nav.querySelector('.drop'),b=box.querySelector('button'),ul=box.querySelector('ul');let mouse=false;
 const show=v=>{ul.hidden=!v;b.setAttribute('aria-expanded',v)};
