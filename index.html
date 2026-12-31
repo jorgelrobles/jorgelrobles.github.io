@@ -40,7 +40,7 @@ nav .tab svg{width:.5em;height:.5em;transition:transform .15s}nav .tab[aria-expa
 .drop{position:relative}.drop ul{position:absolute;top:100%;left:-16px;width:max-content;max-width:calc(100vw - 32px);max-height:calc(100vh - 80px);overflow:auto;margin:0;padding:6px 0;list-style:none;background:#1d1f22;border:1px solid #4b5057;border-top:2px solid var(--gold);box-shadow:0 10px 24px #000a}.drop ul[hidden]{display:none}
 .drop li a{display:flex;align-items:center;min-height:44px;padding:0 24px 0 16px;color:var(--ink);font-size:17px;text-decoration:none}.drop li a:hover{background:#2b2e33}
 @media(max-width:480px){nav .in{gap:0;justify-content:space-between}nav .tab{font-size:calc(22px - 3px*var(--k))}}
-.top{padding-block:clamp(20px,3.5vw,48px) clamp(20px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px 56px;align-items:center}.top p{margin-top:22px}.dial{width:100%;max-width:600px;justify-self:center}.dial canvas{display:block;width:100%;aspect-ratio:1}.dial figcaption{text-align:center;color:var(--ink)}
+.top{padding-block:clamp(20px,3.5vw,48px) clamp(20px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px 56px;align-items:center}.top p{margin-top:22px}.dial{width:100%;max-width:600px;justify-self:center}.dial canvas{display:block;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 18px 44px #000c,0 4px 12px #000a}.dial figcaption{text-align:center;color:var(--ink)}
 h1{font-size:clamp(60px,11vw,140px);line-height:.86;padding-bottom:.14em;background:linear-gradient(100deg,#b98622,#f7dd8b 48%,#c8942b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top p{max-width:46ch;font-size:clamp(17px,1.7vw,20px);line-height:1.45}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--gold);background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}.acts a:first-child,.acts a:hover{background:var(--gold);color:#131416}
@@ -190,25 +190,42 @@ const draw=(sec,t=sec)=>{
   g=eye;g.clearRect(0,0,S,S);g.save();g.beginPath();g.arc(S/2,S/2,FOV*S,0,T);g.clip();
   if(blur>.01)g.filter='blur('+(blur*blur*S*.022*(cv.width/S)).toFixed(1)+'px)';
   g.drawImage(fc,0,0,S,S);g.filter='none';if(blur>.01){g.globalAlpha=blur*blur*.75;g.fillStyle='#04060c';g.fillRect(0,0,S,S);g.globalAlpha=1}
-  lens();g.restore();barrel();
+  lens();g.restore();g.drawImage(bc,0,0,S,S);
 };
 const lens=()=>{
   // Fine crosshair with a gap around the Sun.
   g.strokeStyle='#e3b34140';g.lineWidth=1;g.beginPath();
   for(let i=0;i<4;i++){const a=i*T/4;g.moveTo(...at(.115,a));g.lineTo(...at(FOV,a));for(let j=3;j<9;j++){const c=at(j*.05,a),h=S*(j%2?.005:.009),x=Math.sin(a)*h,y=Math.cos(a)*h;g.moveTo(c[0]-x,c[1]-y);g.lineTo(c[0]+x,c[1]+y)}}g.stroke();
-  // Edge darkening, color fringe, and reflections on the glass.
+  // Edge darkening and reflections on the glass.
   const v=g.createRadialGradient(S/2,S/2,S*.27,S/2,S/2,S*FOV);v.addColorStop(0,'#0000');v.addColorStop(.7,'#00000030');v.addColorStop(.93,'#00000090');v.addColorStop(1,'#000');dot([S/2,S/2],S*FOV,v);
-  ring(FOV-.014,'#5a8cff2e',S*.006);ring(FOV-.007,'#ff9a4a38',S*.005);
+  
   const c=g.createLinearGradient(S*.18,S*.14,S*.42,S*.46);c.addColorStop(0,'#cfe0ff30');c.addColorStop(1,'#cfe0ff00');
   g.save();g.beginPath();g.arc(S/2,S/2,S*(FOV-.022),0,T);g.clip();g.beginPath();g.rect(0,0,S,S);g.arc(S*.535,S*.54,S*(FOV-.022),0,T);g.fillStyle=c;g.fill('evenodd');g.restore();
   glow([S*.71,S*.76],S*.05,[[0,'#7fd0b012'],[.8,'#7fd0b01c'],[1,'#7fd0b000']]);glow([S*.765,S*.82],S*.024,[[0,'#c79bff1c'],[.8,'#c79bff28'],[1,'#c79bff00']]);
 };
+// Eyepiece, drawn once per size on its own canvas (bc): matte black body, machined metal lip, dark inside wall.
+const bc=document.createElement('canvas'),tube=bc.getContext('2d');
 const barrel=()=>{
-  // Eyepiece: ribbed rubber grip, a thin gold ring, then the black inside wall of the tube.
-  const band=(r,w,c)=>ring(r,c,w*S),m=g.createLinearGradient(S*.1,0,S*.9,S);m.addColorStop(0,'#4a4f56');m.addColorStop(.4,'#17191c');m.addColorStop(.75,'#0e0f11');m.addColorStop(1,'#33373c');
-  band(.482,.03,m);g.lineWidth=Math.max(1,S*.0035);g.strokeStyle='#050607b0';g.beginPath();for(let i=0;i<150;i++){const a=i/150*T;g.moveTo(...at(.471,a));g.lineTo(...at(.494,a))}g.stroke();
-  ring(.497,'#050607',1.5);band(.4535,.034,'#030304');ring(.4665,'#b98622',Math.max(1.5,S*.004));
-  const w=g.createLinearGradient(0,0,S,S);w.addColorStop(0,'#0000');w.addColorStop(.6,'#0000');w.addColorStop(1,'#8b919955');ring(.455,w,S*.004);ring(.446,w,S*.002);
+  g=tube;g.clearRect(0,0,S,S);const C=S/2;
+  // Ring from radius a to b, shaded across its width.
+  const annulus=(a,b,fill)=>{g.beginPath();g.arc(C,C,b*S,0,T);g.arc(C,C,a*S,0,T,true);g.fillStyle=fill;g.fill()};
+  const across=(a,b,st)=>{const m=g.createRadialGradient(C,C,a*S,C,C,b*S);st.forEach(([o,c])=>m.addColorStop(o,c));annulus(a,b,m)};
+  // Light around the ring: main light upper left, weak bounce lower right. Angles are fractions of a turn, clockwise from the right.
+  const around=(a,b,st)=>{if(!g.createConicGradient)return;const m=g.createConicGradient(0,C,C);st.forEach(([o,c])=>m.addColorStop(o,c));annulus(a,b,m)};
+  // Body with rounded edges.
+  across(.452,.498,[[0,'#0b0c0d'],[.12,'#17181a'],[.5,'#1e2022'],[.8,'#141517'],[1,'#050506']]);
+  around(.452,.498,[[0,'#0006'],[.12,'#ffffff08'],[.25,'#0007'],[.45,'#0003'],[.58,'#ffffff1c'],[.64,'#ffffff30'],[.7,'#ffffff1a'],[.85,'#0003'],[1,'#0006']]);
+  // Fine grain so the black reads as anodized metal, not flat color.
+  let n=11;const rn=()=>(n=n*16807%2147483647)/2147483647;
+  for(let i=0;i<5200;i++){const q=at(.454+.042*rn(),rn()*T);g.fillStyle=rn()<.5?'#ffffff0b':'#0000002e';g.fillRect(q[0],q[1],1,1)}
+  across(.484,.498,[[0,'#0000'],[.55,'#0004'],[1,'#000000d0']]);
+  // Machined groove, then the lip that catches the light.
+  across(.4745,.4785,[[0,'#ffffff12'],[.35,'#000c'],[.7,'#000a'],[1,'#ffffff0d']]);
+  across(.448,.4555,[[0,'#08090a'],[.45,'#33363a'],[.7,'#24272a'],[1,'#0a0b0c']]);
+  around(.448,.4555,[[0,'#0008'],[.1,'#ffffff14'],[.17,'#ffffff24'],[.25,'#0008'],[.45,'#0006'],[.57,'#fff3'],[.63,'#ffffffa0'],[.69,'#fff3'],[.82,'#0007'],[1,'#0008']]);
+  // Inside wall falling into shadow, blending into the edge of the view.
+  across(.405,.4485,[[0,'#0000'],[.45,'#0006'],[.75,'#000000d9'],[.9,'#000'],[1,'#020203']]);
+  around(.439,.447,[[0,'#fff0'],[.08,'#ffffff0c'],[.14,'#ffffff1a'],[.2,'#ffffff0c'],[.3,'#fff0'],[1,'#fff0']]);
 };
 const scene=sec=>{
   ring(RE,'#5f7f9980',1.25);ring(RM,'#a05a3580',1.25);
@@ -231,7 +248,7 @@ const scene=sec=>{
 };
 const ring2=(p,q)=>{g.beginPath();g.arc(p[0],p[1],S*(.02+.02*q),0,T);g.strokeStyle='#e3b341';g.lineWidth=2.5;g.stroke()};
 const tick=n=>{raf=0;if(!t0)t0=n-3000;draw(((n-t0)/1000)%(FLY+HOLD),(n-t0)/1000);if(seen)raf=requestAnimationFrame(tick)};
-const size=()=>{const w=cv.clientWidth,d=Math.min(2,devicePixelRatio||1);S=w;cv.width=cv.height=fc.width=fc.height=w*d;for(const c of [eye,sky])c.setTransform(d,0,0,d,0,0);draw(still?FLY*.8:t0?((performance.now()-t0)/1000)%(FLY+HOLD):3)};
+const size=()=>{const w=cv.clientWidth,d=Math.min(2,devicePixelRatio||1);S=w;cv.width=cv.height=fc.width=fc.height=bc.width=bc.height=w*d;for(const c of [eye,sky,tube])c.setTransform(d,0,0,d,0,0);barrel();draw(still?FLY*.8:t0?((performance.now()-t0)/1000)%(FLY+HOLD):3)};
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 if(!still){const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(tick)});io.observe(cv)}
 }
