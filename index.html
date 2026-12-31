@@ -180,7 +180,7 @@ const stars=t=>{for(const q of STARS){const p=at(q.r,q.a),o=(.3+.7*q.m)*(.78+.22
   dot(p,Math.max(.5,r),'rgba('+q.c+','+o+')');
   if(q.m>.45){const L=S*.016*q.m;g.lineWidth=1;g.strokeStyle='rgba('+q.c+','+o*.45+')';g.beginPath();g.moveTo(p[0]-L,p[1]);g.lineTo(p[0]+L,p[1]);g.moveTo(p[0],p[1]-L);g.lineTo(p[0],p[1]+L);g.stroke()}}};
 const draw=(sec,t=sec)=>{
-  // Slow drift, as if the telescope is tracking by hand. The eyepiece and crosshair stay still.
+  // Slow drift, as if the telescope is tracking by hand. The eyepiece stays still.
   const sx=still?0:S*(.0045*Math.sin(t*.7)+.002*Math.sin(t*1.9)),sy=still?0:S*(.004*Math.cos(t*.55)+.002*Math.sin(t*2.3));
   g=sky;g.clearRect(0,0,S,S);g.fillStyle='#04060c';g.fillRect(0,0,S,S);g.save();g.translate(sx,sy);
   glow([S*.3,S*.27],S*.36,[[0,'#2c3c6a55'],[1,'#2c3c6a00']]);glow([S*.72,S*.74],S*.34,[[0,'#4a2c5440'],[1,'#4a2c5400']]);
@@ -193,9 +193,6 @@ const draw=(sec,t=sec)=>{
   lens();g.restore();g.drawImage(bc,0,0,S,S);
 };
 const lens=()=>{
-  // Fine crosshair with a gap around the Sun.
-  g.strokeStyle='#e3b34140';g.lineWidth=1;g.beginPath();
-  for(let i=0;i<4;i++){const a=i*T/4;g.moveTo(...at(.115,a));g.lineTo(...at(FOV,a));for(let j=3;j<9;j++){const c=at(j*.05,a),h=S*(j%2?.005:.009),x=Math.sin(a)*h,y=Math.cos(a)*h;g.moveTo(c[0]-x,c[1]-y);g.lineTo(c[0]+x,c[1]+y)}}g.stroke();
   // Edge darkening and reflections on the glass.
   const v=g.createRadialGradient(S/2,S/2,S*.27,S/2,S/2,S*FOV);v.addColorStop(0,'#0000');v.addColorStop(.7,'#00000030');v.addColorStop(.93,'#00000090');v.addColorStop(1,'#000');dot([S/2,S/2],S*FOV,v);
   
